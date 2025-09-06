@@ -1,4 +1,5 @@
 import readline from "readline";
+import chalk from "chalk"; // 👉 Importar chalk
 import * as logger from "./modules/logger.js";
 import * as monitor from "./modules/monitor.js";
 import { startCLI } from "./modules/cli.js";
@@ -10,15 +11,16 @@ const rl = readline.createInterface({
 
 function menu() {
   console.clear();
-  console.log("=================================");
-  console.log("   🔹 Proyecto system-analitics 🔹");
-  console.log("=================================\n");
-  console.log("1. Registro y depuración (Logger)");
-  console.log("2. Monitor del sistema");
-  console.log("3. Herramienta CLI");
-  console.log("4. Salir\n");
+  console.log(chalk.cyan("================================="));
+  console.log(chalk.blue.bold("   🔹 Proyecto system-analitics 🔹"));
+  console.log(chalk.cyan("=================================\n"));
 
-  rl.question("👉 Selecciona una opción: ", (opcion) => {
+  console.log(chalk.yellow("1.") + " Registro y depuración (Logger)");
+  console.log(chalk.yellow("2.") + " Monitor del sistema");
+  console.log(chalk.yellow("3.") + " Herramienta CLI");
+  console.log(chalk.red("4.") + " Salir\n");
+
+  rl.question(chalk.green("👉 Selecciona una opción: "), (opcion) => {
     switch (opcion) {
       case "1":
         ejecutarLogger();
@@ -30,11 +32,11 @@ function menu() {
         ejecutarCLI();
         break;
       case "4":
-        console.log("\n👋 ¡Hasta luego!");
+        console.log(chalk.magenta("\n👋 ¡Hasta luego!"));
         rl.close();
         break;
       default:
-        console.log("\n❌ Opción inválida");
+        console.log(chalk.bgRed.white("\n❌ Opción inválida"));
         volverAlMenu();
     }
   });
@@ -65,7 +67,7 @@ function ejecutarLogger() {
 
 function ejecutarMonitor() {
   monitor.startMonitor(3000);
-  rl.question("\n⏹️ Presiona ENTER para detener el monitor...", () => {
+  rl.question(chalk.yellow("\n⏹️ Presiona ENTER para detener el monitor..."), () => {
     monitor.stopMonitor();
     volverAlMenu();
   });
@@ -78,7 +80,7 @@ function ejecutarCLI() {
 }
 
 function volverAlMenu() {
-  rl.question("\nPresiona ENTER para volver al menú...", () => {
+  rl.question(chalk.green("\nPresiona ENTER para volver al menú..."), () => {
     menu();
   });
 }
